@@ -1,0 +1,6 @@
+{
+  "name": "solid",
+  "displayName": "SOLID workflow",
+  "version": "1.0.0",
+  "description": "Hook SOLID (workbench, cổng sai lầm, giữ GOAL) và sub-agent QC qc-<làn> cho AGY."
+}

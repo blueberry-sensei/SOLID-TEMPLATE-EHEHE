@@ -1,0 +1,34 @@
+{
+  "project": "PROJECT",
+  "embedding": {
+    "url": "http://127.0.0.1:2019/v1/embeddings",
+    "model": "bge-m3",
+    "timeout": 30,
+    "batch": 16
+  },
+  "similarity": {
+    "fuse": 0.7,
+    "related": 0.6
+  },
+  "product_paths": [
+    "src/"
+  ],
+  "repos": [
+    "."
+  ],
+  "qc_lanes": [
+    "convention",
+    "performance",
+    "security",
+    "compat",
+    "uiux"
+  ],
+  "qc_env": "URL bản chạy thử + tài khoản test theo từng vai (sửa cho project)",
+  "summary_max": 400,
+  "show": {
+    "enabled": true,
+    "every_min": 90,
+    "need_dev": false
+  },
+  "brief_budget": 9000
+}

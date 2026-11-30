@@ -1,0 +1,71 @@
+{
+  "title": "Tên ngắn của việc anh giao",
+  "tagline": "Một câu: anh được gì.",
+  "product": "PROJECT",
+  "version": "0.0.0",
+  "prev": "",
+  "kind": "handover",
+  "date": "",
+  "status": "USER_REVIEWING",
+  "stats": [
+    {
+      "value": "1",
+      "label": "việc anh giao"
+    },
+    {
+      "value": "1",
+      "label": "việc đã tự chạy thật"
+    }
+  ],
+  "sections": [
+    {
+      "type": "asks",
+      "title": "Anh yêu cầu gì, giờ ra sao",
+      "nav": "Việc",
+      "items": [
+        {
+          "id": "U1",
+          "ask": "Lời anh, nguyên văn và ngắn.",
+          "before": "Hiện trạng và nguyên nhân: điều anh thấy trước khi sửa, và vì sao nó xảy ra.",
+          "how": "Đã sửa ra sao, một hai câu lời thường.",
+          "after": "Bây giờ anh thấy gì.",
+          "got": "Điều anh dùng được ngay.",
+          "why": [
+            {
+              "option": "Cách đã chọn",
+              "note": "vì sao tốt nhất",
+              "pick": true
+            },
+            {
+              "option": "Cách khác đã cân nhắc",
+              "note": "vì sao không"
+            }
+          ],
+          "proof": [
+            "Điều đã tự chạy và nhìn tận mắt."
+          ],
+          "media": []
+        }
+      ]
+    },
+    {
+      "type": "metrics",
+      "title": "Số đo trước và sau",
+      "nav": "Số đo",
+      "method": "Đo thế nào, trên máy nào.",
+      "features": [
+        {
+          "name": "Tên tính năng",
+          "rows": [
+            {
+              "metric": "RAM",
+              "unit": "MB",
+              "old": 0,
+              "new": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

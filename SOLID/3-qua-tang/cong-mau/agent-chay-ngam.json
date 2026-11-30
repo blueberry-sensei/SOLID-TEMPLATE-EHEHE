@@ -1,0 +1,58 @@
+{
+  "id": "M-NEW",
+  "title": "Tự đánh thức / chạy ngầm một phiên agent khác",
+  "plain": "Agent không tự đánh thức hay chạy nền một phiên agent khác, vì phiên đó có thể lặp vô hạn và đốt hết tiền / hạn mức khi không ai nhìn.",
+  "rules": [
+    {
+      "tool": "Bash",
+      "field": "command",
+      "pattern": "{CMD}(claude|codex|agy)(\\.exe)?\\s[^\\n]*(--resume|\\sresume\\s)[^\\n]*(\\s-p\\s|\\s-p$|--print|bypassPermissions)",
+      "message": "đánh thức / chạy nền một phiên agent khác không người trông là cấm; để lại hướng dẫn rồi báo user tự mở phiên"
+    },
+    {
+      "tool": "Write",
+      "field": "any",
+      "pattern": "(claude|codex|agy)(\\.exe)?\\s[^\\n]*?(--resume|\\sresume\\s)[^\\n]*?(\\s-p\\s|--print|bypassPermissions)",
+      "unless": "mistakes[\\\\/]+gates",
+      "message": "script này đánh thức một phiên agent khác chạy một mình — cấm"
+    }
+  ],
+  "tests": [
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "claude --resume 4ffdc172 --permission-mode bypassPermissions -p \"làm tiếp\""
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "cd /x && claude --resume abc -p hi"
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Write",
+      "input": {
+        "file_path": "/tmp/wake.ps1",
+        "content": "claude --resume $s --permission-mode bypassPermissions -p $m"
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "claude --version"
+      },
+      "expect": "allow"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "grep -n \"claude --resume\" notes.md"
+      },
+      "expect": "allow"
+    }
+  ]
+}

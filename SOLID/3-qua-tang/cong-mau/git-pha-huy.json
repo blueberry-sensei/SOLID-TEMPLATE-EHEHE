@@ -1,0 +1,57 @@
+{
+  "id": "M-NEW",
+  "title": "Lệnh git phá huỷ thay đổi / lịch sử",
+  "plain": "Agent không chạy lệnh git xoá thay đổi chưa lưu hay ghi đè lịch sử, để việc dở của anh và đồng đội không bị mất.",
+  "rules": [
+    {
+      "tool": "Bash",
+      "field": "command",
+      "pattern": "{CMD}git(\\s+-C\\s+\\S+)?\\s+(reset\\s+--hard|clean\\s+-[a-zA-Z]*f|checkout\\s+--\\s|restore\\s+(?!--staged)|push\\s+[^\\n]*(--force|-f\\b)|branch\\s+-D)",
+      "message": "lệnh git này xoá thay đổi chưa lưu / ghi đè lịch sử — báo user, không tự chạy"
+    }
+  ],
+  "tests": [
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "git reset --hard HEAD"
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "git -C app clean -fdx"
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "git push origin main --force"
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "git status --short"
+      },
+      "expect": "allow"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "git diff HEAD"
+      },
+      "expect": "allow"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "git restore --staged file.txt"
+      },
+      "expect": "allow"
+    }
+  ]
+}

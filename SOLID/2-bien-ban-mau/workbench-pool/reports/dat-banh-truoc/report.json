@@ -1,0 +1,76 @@
+{
+  "title": "Đặt bánh trước qua web",
+  "tagline": "Khách tự đặt bánh và chọn giờ lấy trên điện thoại; giỏ hàng mở nhanh gấp 6 lần.",
+  "product": "Tiệm bánh Mì Ngon",
+  "version": "1.4.0",
+  "prev": "1.3.2",
+  "kind": "handover",
+  "date": "2026-11-30",
+  "status": "USER_REVIEWING",
+  "stats": [
+    { "value": "2", "label": "việc anh giao" },
+    { "value": "2", "label": "việc đã tự chạy thật" },
+    { "value": "4", "label": "cỡ màn đã thử" }
+  ],
+  "sections": [
+    {
+      "type": "asks",
+      "title": "Anh yêu cầu gì, giờ ra sao",
+      "nav": "Việc",
+      "items": [
+        {
+          "id": "U1",
+          "ask": "Cho khách đặt bánh trước trên web, chọn giờ lấy, đừng bắt gọi điện nữa.",
+          "got": "Nút Đặt trước trên từng bánh, chọn giờ lấy, tiệm nhận đơn ngay trên máy tính bảng.",
+          "before": "Khách phải gọi điện; nhân viên ghi tay vào sổ, giờ cao điểm hay sót đơn.",
+          "after": "Khách bấm Đặt trước → chọn giờ → Xác nhận. Đơn hiện ngay ở quầy, có chuông báo.",
+          "how": "Thêm bước chọn giờ dùng lại khung giờ mở cửa đã có; đơn đi qua đúng hàng đợi đơn tại quầy nên không cần màn mới cho nhân viên.",
+          "why": [
+            { "option": "Dùng hàng đợi đơn tại quầy sẵn có", "note": "nhân viên không phải học màn mới", "pick": true },
+            { "option": "Làm màn quản lý đơn đặt trước riêng", "note": "thêm việc cho quầy, dễ bỏ sót" }
+          ],
+          "proof": ["Đặt 3 đơn thử trên điện thoại 320 px và 390 px", "Tắt mạng giữa chừng: nút khoá, không tạo đơn trùng", "Đơn hiện ở quầy dưới 2 giây"],
+          "media": [
+            { "src": "media/u1-truoc.png", "caption": "Trước: phải gọi điện" },
+            { "src": "media/u1-sau.png", "caption": "Giờ: chọn giờ lấy, xác nhận" }
+          ]
+        },
+        {
+          "id": "U2",
+          "ask": "Giỏ hàng trên điện thoại mở lâu quá, khách tưởng hỏng.",
+          "got": "Giỏ hàng mở trong 0,6 giây trên 4G thay vì 3,8 giây.",
+          "before": "Mỗi lần mở giỏ, trang tải lại toàn bộ danh mục bánh rồi mới tính tiền.",
+          "after": "Giỏ hàng chỉ lấy đúng các món đã chọn; tổng tiền hiện ngay.",
+          "how": "Bỏ lần tải cả danh mục; tính tiền ở một hàm duy nhất mà trang thanh toán cũng dùng.",
+          "proof": ["Đo 5 lần mỗi bản trên 4G giả lập", "Tổng tiền khớp trang thanh toán ở 20 giỏ thử"],
+          "media": [
+            { "src": "media/u2-truoc.png", "caption": "Trước: 3,8 giây" },
+            { "src": "media/u2-sau.png", "caption": "Giờ: 0,6 giây" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "metrics",
+      "title": "Số đo trước và sau",
+      "nav": "Số đo",
+      "method": "Điện thoại tầm trung giả lập 4G, mỗi số là trung vị của 5 lần đo.",
+      "features": [
+        {
+          "name": "Mở giỏ hàng",
+          "rows": [
+            { "metric": "Thời gian hiện giỏ", "unit": " ms", "old": 3800, "new": 600 },
+            { "metric": "Số request", "unit": "", "old": 14, "new": 3 },
+            { "metric": "Dữ liệu tải", "unit": " KB", "old": 920, "new": 46 }
+          ]
+        },
+        {
+          "name": "Trang bánh hôm nay",
+          "rows": [
+            { "metric": "Số lần vẽ lại khi chọn giờ", "unit": "", "old": 12, "new": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}

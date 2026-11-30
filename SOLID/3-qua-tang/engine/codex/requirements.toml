@@ -1,0 +1,37 @@
+# Hook SOLID cho Codex, managed: chạy với mọi phiên Codex trên máy, agent không tắt được, không cần bấm trust.
+# Cài (quản trị máy tự chạy):
+#   sudo install -D -m 755 .solid/codex/dispatch.py /usr/local/lib/solid/dispatch.py
+#   sudo install -D -m 644 .solid/codex/requirements.toml /etc/codex/requirements.toml
+# Máy đã có /etc/codex/requirements.toml thì ghép các khối dưới vào file đó, đừng ghi đè.
+
+[features]
+hooks = true
+
+[[hooks.SessionStart]]
+
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = "python3 /usr/local/lib/solid/dispatch.py session-start"
+timeout = 20
+
+[[hooks.UserPromptSubmit]]
+
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "python3 /usr/local/lib/solid/dispatch.py prompt"
+timeout = 10
+
+[[hooks.PreToolUse]]
+matcher = "^(Bash|apply_patch)$"
+
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = "python3 /usr/local/lib/solid/dispatch.py pre-tool"
+timeout = 10
+
+[[hooks.Stop]]
+
+[[hooks.Stop.hooks]]
+type = "command"
+command = "python3 /usr/local/lib/solid/dispatch.py stop"
+timeout = 15

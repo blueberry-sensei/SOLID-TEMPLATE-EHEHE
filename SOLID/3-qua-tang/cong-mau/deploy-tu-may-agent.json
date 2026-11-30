@@ -1,0 +1,57 @@
+{
+  "id": "M-NEW",
+  "title": "Deploy / phát hành thẳng từ máy agent",
+  "plain": "Agent không tự đưa bản mới lên môi trường dùng chung hay phát hành app; việc đó là của anh hoặc pipeline sau khi đã nghiệm thu.",
+  "rules": [
+    {
+      "tool": "Bash",
+      "field": "command",
+      "pattern": "{CMD}(npx\\s+)?((vercel|netlify|firebase|fly|railway)\\s+(deploy|--prod)|supabase\\s+(functions\\s+deploy|db\\s+push|secrets\\s+(set|unset))|eas\\s+(build|submit|update)|npm\\s+publish|docker\\s+push|kubectl\\s+(apply|delete|rollout))\\b",
+      "message": "lệnh này đưa thay đổi lên môi trường dùng chung / phát hành — chỉ khi user yêu cầu rõ trong phiên"
+    }
+  ],
+  "tests": [
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "npx vercel deploy --prod"
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "supabase functions deploy payments"
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "cd app && eas build -p android"
+      },
+      "expect": "block"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "npm run build"
+      },
+      "expect": "allow"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "supabase functions serve"
+      },
+      "expect": "allow"
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "grep -rn \"vercel deploy\" docs"
+      },
+      "expect": "allow"
+    }
+  ]
+}

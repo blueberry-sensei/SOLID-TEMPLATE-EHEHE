@@ -1,0 +1,37 @@
+{
+  "solid": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "py -3 -X utf8 ../../../.solid/agy/dispatch.py SessionStart",
+        "timeout": 30
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "py -3 -X utf8 ../../../.solid/agy/dispatch.py PreInvocation",
+        "timeout": 30
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|view_file|write_file|edit_file|.*_file.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 -X utf8 ../../../.solid/agy/dispatch.py PreToolUse",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "py -3 -X utf8 ../../../.solid/agy/dispatch.py Stop",
+        "timeout": 30
+      }
+    ]
+  }
+}

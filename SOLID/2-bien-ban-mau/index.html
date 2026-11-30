@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiệm bánh Mì Ngon · Sổ nghiệm thu</title><link rel="stylesheet" href="workbench-pool/reports/_assets/solid.css"></head>
+<body><div class="wrap"><header class="card cover"><div class="spiral"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><svg class="deco" style="right:-22px;bottom:-26px" width="158" height="128" viewBox="0 0 210 170" fill="none" stroke="#141414" stroke-width="3"><rect x="96" y="14" width="78" height="78" rx="6" fill="#6BBF59"/><path d="M20 150 L96 60 L150 150 Z" fill="#5B7CFA"/><circle cx="170" cy="130" r="30" fill="#FF5A4E"/><path d="M8 40h60M38 10v60" stroke-width="3"/></svg>
+  <div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill sun">Sổ nghiệm thu</span><span class="pill">Tiệm bánh Mì Ngon</span><span class="pill paper">1 biên bản</span></div>
+  <h1>Mỗi lần ship, <span class="hl">một trang</span> để anh nghiệm thu.</h1>
+  <p class="tag" style="font-size:19px;font-weight:500;max-width:640px">Mỗi trang đọc trong ba phút: anh giao gì, nhận được gì, bản mới khác bản cũ ở đâu.</p></header>
+<a class="card lift gates-link " href="workbench-pool/reports/_gates/index.html"><div><span class="pill ink">Chốt tự động</span><h3><span class="hl">53 chốt</span> đang gác: 5 từ sai lầm cũ, 48 dựng sẵn</h3><p>Chúng chạy khi nào, chặn gì, đã chặn bao nhiêu lần. Sinh từ thứ đang chạy, tự cập nhật mỗi lượt.</p></div><span class="btn go">Xem các chốt →</span></a>
+<section><div class="sec-head" style="justify-content:space-between"><h2>Các biên bản</h2><div class="filters"><button class="on" data-kind="all">Tất cả</button><button data-kind="handover">Bàn giao</button><button data-kind="release">Bản phát hành</button><button data-kind="workflow">Cách làm việc</button></div></div><div class="book"><a class="card entry lift" data-kind="handover" href="workbench-pool/reports/dat-banh-truoc/index.html">
+  <div class="band card sun" style="border:0;border-bottom:var(--line);border-radius:0;box-shadow:none"><b>1.4.0</b><span class="pill paper">CHỜ ANH NGHIỆM THU</span></div>
+  <div class="body"><span class="kicker">Tiệm bánh Mì Ngon · Bàn giao · 2026-11-30</span><h3>Đặt bánh trước qua web</h3>
+  <p style="font-weight:500">Khách tự đặt bánh và chọn giờ lấy trên điện thoại; giỏ hàng mở nhanh gấp 6 lần.</p><div class="mini"><span class="pill paper">2 việc anh giao</span><span class="pill paper">2 việc đã tự chạy thật</span><span class="pill paper">4 cỡ màn đã thử</span></div></div><span class="btn go">Mở biên bản →</span></a></div></section>
+<footer><span>Sinh bởi SOLID 1.4.0 · <code>python3 .solid/solid.py report build</code></span></footer></div><script>
+(() => {
+  const tip = document.createElement('div'); tip.className = 'tip'; document.body.append(tip);
+  document.addEventListener('pointermove', (e) => { const t = e.target.closest('[data-tip]'); if (!t) return tip.classList.remove('on');
+    tip.textContent = t.dataset.tip; tip.classList.add('on'); const r = tip.getBoundingClientRect();
+    tip.style.left = Math.min(innerWidth - r.width - 8, e.clientX + 14) + 'px'; tip.style.top = Math.max(8, e.clientY - r.height - 12) + 'px'; });
+  const lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<img alt="">'; document.body.append(lb);
+  document.addEventListener('click', (e) => { const img = e.target.closest('figure img'); if (img) { lb.firstChild.src = img.src; lb.classList.add('on'); } else if (e.target.closest('.lb')) lb.classList.remove('on'); });
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && lb.classList.remove('on'));
+  const links = [...document.querySelectorAll('.top nav a')];
+  const io = new IntersectionObserver((es) => { for (const x of es) if (x.isIntersecting) for (const a of links) a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id); }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('section[id]').forEach((s) => io.observe(s));
+  for (const b of document.querySelectorAll('.filters button')) b.addEventListener('click', () => { for (const x of document.querySelectorAll('.filters button')) x.classList.toggle('on', x === b);
+    for (const c of document.querySelectorAll('.entry')) c.style.display = b.dataset.kind === 'all' || c.dataset.kind === b.dataset.kind ? '' : 'none'; });
+})();
+</script></body></html>
